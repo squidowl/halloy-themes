@@ -5,6 +5,7 @@
   import { awayAlpha, randomizeColor } from '$lib';
 
   import Globe from '$lib/components/icons/Globe.svelte';
+  import Unread from '$lib/components/icons/Unread.svelte';
 
   const { theme }: { theme: Theme } = $props();
   const colors = $derived(theme.colors);
@@ -45,34 +46,34 @@
     <div class="hidden w-fit md:block" style={`background-color: ${colors.general?.background};`}>
       <div class="p-2" style={`color: ${colors.text?.primary};`}>
         <div
-          class="rounded-lg px-3 py-1 hover:bg-[var(--hover-bg-color)] cursor-pointer"
+          class="rounded-lg px-2 py-1.5 hover:bg-[var(--hover-bg-color)] cursor-pointer"
           style={`--hover-bg-color: ${colors.buttons?.primary?.background_hover};`}
         >
-          <span class="inline-block h-[15px] w-[15px] relative top-[2px] left-[-2px]" style={`color: ${colors.text?.primary};`}><Globe /></span>
+          <span class="inline-block h-[15px] w-[15px] relative top-[2.5px]" style={`color: ${colors.text?.primary};`}><Globe /></span>
           <span>liberachat</span>
         </div>
 
         <!-- Buffer list -->
         <div class="space-y-1">
           <div
-            class="rounded-lg px-3 py-1 hover:bg-[var(--hover-bg-color)] cursor-pointer"
+            class="rounded-lg px-2 py-0.5 hover:bg-[var(--hover-bg-color)] cursor-pointer"
             style={`--hover-bg-color: ${colors.buttons?.primary?.background_hover};`}
           >
-            <span class="mr-0.5 inline-block h-[15px] w-[15px]" style={`color: ${colors.general?.unread_indicator};`}>•</span>
+            <span class="mr-0.5 inline-block h-[8px] w-[15px]" style={`color: ${colors.general?.unread_indicator};`}><Unread /></span>
             <span>#glirc</span>
           </div>
           <div
-            class="rounded-lg px-3 py-1 bg-[var(--bg-color)] hover:bg-[var(--hover-bg-color)] border cursor-pointer"
+            class="rounded-lg px-2 py-0.5 bg-[var(--bg-color)] hover:bg-[var(--hover-bg-color)] border cursor-pointer"
             style={`--bg-color: ${colors.buttons?.primary?.background_selected}; --hover-bg-color: ${colors.buttons?.primary?.background_selected_hover}; border-color: ${colors.buffer?.border_selected};`}
           >
-            <span class="mr-0.5 inline-block h-[15px] w-[15px]" style="visibility: hidden;">•</span>
+            <span class="mr-0.5 inline-block h-[8px] w-[15px]" style="visibility: hidden;"><Unread /></span>
             <span>#halloy</span>
           </div>
           <div
-            class="rounded-lg px-3 py-1 bg-[var(--bg-color)] hover:bg-[var(--hover-bg-color)] cursor-pointer"
+            class="rounded-lg px-2 py-0.5 bg-[var(--bg-color)] hover:bg-[var(--hover-bg-color)] cursor-pointer"
             style={`--bg-color: ${colors.buttons?.primary?.background_selected}; --hover-bg-color: ${colors.buttons?.primary?.background_selected_hover};`}
           >
-            <span class="mr-0.5 inline-block h-[15px] w-[15px]" style="visibility: hidden;">•</span>
+            <span class="mr-0.5 inline-block h-[8px] w-[15px]" style="visibility: hidden;"><Unread /></span>
             <span>#libera</span>
           </div>
         </div>
